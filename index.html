@@ -83,7 +83,7 @@
       linear-gradient(90deg, rgba(48,38,29,.72), rgba(48,38,29,.18), rgba(48,38,29,.45)),
         url("../cafe-photo/tukausyasinn.jpg") center / cover no-repeat;
     }
-    
+
     .hero-inner { position: relative; z-index: 2; padding-top: 50px; }
     .hero h1 {
       margin: 12px 0 18px;
@@ -127,19 +127,16 @@
     .feature-card p { margin: 0; font-size: .92rem; color: #69594d; }
 
     .menu-section { background: var(--paper); }
-    .menu-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
-    .menu-tab {
-      border: 1px solid var(--line);
-      background: transparent;
-      color: var(--brown);
-      border-radius: 999px;
-      padding: 9px 18px;
-      cursor: pointer;
-      font: 600 .82rem "Yu Gothic", sans-serif;
+    .menu-category { margin-top: 40px; }
+    .menu-category:first-of-type { margin-top: 0; }
+    .menu-category-title {
+      margin: 0 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--brown);
+      font-family: Georgia, "Yu Mincho", serif;
+      font-size: 1.25rem;
+      letter-spacing: .08em;
     }
-    .menu-tab.active, .menu-tab:hover { background: var(--brown); color: white; border-color: var(--brown); }
-    .menu-panel { display: none; }
-    .menu-panel.active { display: block; }
     .menu-list { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 60px; }
     .menu-item { border-bottom: 1px dotted #bfb5a5; padding: 16px 0 14px; }
     .menu-item-head { display: flex; justify-content: space-between; gap: 18px; font-family: "Yu Mincho", serif; font-weight: 600; }
@@ -221,7 +218,7 @@
 <body>
   <header>
     <div class="container nav">
-      <a class="logo" href="#top">Cafe KOMOREBI<small>KOMOREBI COFFEE &amp; SWEETS</small></a>
+      <a class="logo" href="#top">Cafe KOMOREBI<small>KOMOREBI COFFEE & SWEETS</small></a>
       <nav aria-label="メインメニュー">
         <ul>
           <li><a href="#about">当店について</a></li>
@@ -236,7 +233,7 @@
   <main>
     <section class="hero" id="top">
       <div class="hero-inner">
-        <div class="hero-tag">COFFEE &amp; SWEETS</div>
+        <div class="hero-tag">COFFEE & SWEETS</div>
         <h1>Cafe KOMOREBI</h1>
         <p>カフェ こもれび</p>
       </div>
@@ -273,50 +270,58 @@
     <section class="section menu-section" id="menu">
       <div class="container">
         <div class="section-title"><span>MENU</span><h2>メニュー</h2></div>
-        <div class="menu-tabs" role="tablist">
-          <button class="menu-tab active" data-tab="coffee">COFFEE</button>
-          <button class="menu-tab" data-tab="drink">TEA &amp; DRINKS</button>
-          <button class="menu-tab" data-tab="food">FOOD</button>
-          <button class="menu-tab" data-tab="sweets">SWEETS</button>
-          <button class="menu-tab" data-tab="set">SET MENU</button>
+
+        <div class="menu-category" id="coffee">
+          <h3 class="menu-category-title">COFFEE</h3>
+          <div class="menu-list">
+            <div class="menu-item"><div class="menu-item-head"><span>こもれびブレンド</span><strong>480円</strong></div><p>オリジナルブレンド</p></div>
+            <div class="menu-item"><div class="menu-item-head"><span>アイスコーヒー</span><strong>500円</strong></div><p>豆の香りとコクを楽しめる一杯</p></div>
+            <div class="menu-item"><div class="menu-item-head"><span>カフェラテ</span><strong>580円</strong></div><p>エスプレッソとミルクのやさしい味わい</p></div>
+            <div class="menu-item"><div class="menu-item-head"><span>キャラメルラテ</span><strong>650円</strong></div><p>香ばしいキャラメルの甘い香り</p></div>
+            <div class="menu-item"><div class="menu-item-head"><span>エスプレッソ</span><strong>420円</strong></div><p>コーヒーの旨みを凝縮</p></div>
+            <div class="menu-item"><div class="menu-item-head"><span>本日のシングルオリジン</span><strong>650円</strong></div><p>産地ごとの個性を楽しめる日替わりコーヒー</p></div>
+          </div>
         </div>
 
-        <div class="menu-panel active" id="coffee"><div class="menu-list">
-          <div class="menu-item"><div class="menu-item-head"><span>こもれびブレンド</span><strong>480円</strong></div><p>オリジナルブレンド</p></div>
-          <div class="menu-item"><div class="menu-item-head"><span>アイスコーヒー</span><strong>500円</strong></div><p>豆の香りとコクを楽しめる一杯</p></div>
-          <div class="menu-item"><div class="menu-item-head"><span>カフェラテ</span><strong>580円</strong></div><p>エスプレッソとミルクのやさしい味わい</p></div>
-          <div class="menu-item"><div class="menu-item-head"><span>キャラメルラテ</span><strong>650円</strong></div><p>香ばしいキャラメルの甘い香り</p></div>
-          <div class="menu-item"><div class="menu-item-head"><span>エスプレッソ</span><strong>420円</strong></div><p>コーヒーの旨みを凝縮</p></div>
-          <div class="menu-item"><div class="menu-item-head"><span>本日のシングルオリジン</span><strong>650円</strong></div><p>産地ごとの個性を楽しめる日替わりコーヒー</p></div>
-        </div></div>
+        <div class="menu-category" id="drink">
+          <h3 class="menu-category-title">TEA & DRINKS</h3>
+          <div class="menu-list">
+            <div class="menu-item"><div class="menu-item-head"><span>ダージリンティー</span><strong>500円</strong></div><p>華やかな香りとすっきりした後味</p></div>
+            <div class="menu-item"><div class="menu-item-head"><span>ロイヤルミルクティー</span><strong>600円</strong></div><p>紅茶とミルクの濃厚な味わい</p></div>
+            <div class="menu-item"><div class="menu-item-head"><span>抹茶ラテ</span><strong>650円</strong></div><p>ほろ苦さとミルクのやさしい甘さ</p></div>
+            <div class="menu-item"><div class="menu-item-head"><span>自家製レモネード</span><strong>580円</strong></div><p>レモンの爽やかな酸味</p></div>
+          </div>
+        </div>
 
-        <div class="menu-panel" id="drink"><div class="menu-list">
-          <div class="menu-item"><div class="menu-item-head"><span>ダージリンティー</span><strong>500円</strong></div><p>華やかな香りとすっきりした後味</p></div>
-          <div class="menu-item"><div class="menu-item-head"><span>ロイヤルミルクティー</span><strong>600円</strong></div><p>紅茶とミルクの濃厚な味わい</p></div>
-          <div class="menu-item"><div class="menu-item-head"><span>抹茶ラテ</span><strong>650円</strong></div><p>ほろ苦さとミルクのやさしい甘さ</p></div>
-          <div class="menu-item"><div class="menu-item-head"><span>自家製レモネード</span><strong>580円</strong></div><p>レモンの爽やかな酸味</p></div>
-        </div></div>
+        <div class="menu-category" id="food">
+          <h3 class="menu-category-title">FOOD</h3>
+          <div class="menu-list">
+            <div class="menu-item"><div class="menu-item-head"><span>クロワッサンサンド</span><strong>780円</strong></div><p>ハムと野菜をサンド</p></div>
+            <div class="menu-item"><div class="menu-item-head"><span>BLTサンドイッチ</span><strong>850円</strong></div><p>ベーコン・レタス・トマト</p></div>
+            <div class="menu-item"><div class="menu-item-head"><span>こもれび特製ナポリタン</span><strong>980円</strong></div><p>昔ながらの喫茶店風</p></div>
+            <div class="menu-item"><div class="menu-item-head"><span>季節の野菜カレー</span><strong>1,150円</strong></div><p>旬の野菜を使ったオリジナルカレー</p></div>
+          </div>
+        </div>
 
-        <div class="menu-panel" id="food"><div class="menu-list">
-          <div class="menu-item"><div class="menu-item-head"><span>クロワッサンサンド</span><strong>780円</strong></div><p>ハムと野菜をサンド</p></div>
-          <div class="menu-item"><div class="menu-item-head"><span>BLTサンドイッチ</span><strong>850円</strong></div><p>ベーコン・レタス・トマト</p></div>
-          <div class="menu-item"><div class="menu-item-head"><span>こもれび特製ナポリタン</span><strong>980円</strong></div><p>昔ながらの喫茶店風</p></div>
-          <div class="menu-item"><div class="menu-item-head"><span>季節の野菜カレー</span><strong>1,150円</strong></div><p>旬の野菜を使ったオリジナルカレー</p></div>
-        </div></div>
+        <div class="menu-category" id="sweets">
+          <h3 class="menu-category-title">SWEETS</h3>
+          <div class="menu-list">
+            <div class="menu-item"><div class="menu-item-head"><span>ベイクドチーズケーキ</span><strong>580円</strong></div><p>しっとり濃厚なチーズの味わい</p></div>
+            <div class="menu-item"><div class="menu-item-head"><span>ガトーショコラ</span><strong>600円</strong></div><p>カカオの香りを楽しめる大人のスイーツ</p></div>
+            <div class="menu-item"><div class="menu-item-head"><span>季節のフルーツタルト</span><strong>680円</strong></div><p>旬のフルーツを使った彩り豊かなタルト</p></div>
+            <div class="menu-item"><div class="menu-item-head"><span>ブルーベリーマフィン</span><strong>380円</strong></div><p>ブルーベリーと香ばしいクランブル</p></div>
+          </div>
+        </div>
 
-        <div class="menu-panel" id="sweets"><div class="menu-list">
-          <div class="menu-item"><div class="menu-item-head"><span>ベイクドチーズケーキ</span><strong>580円</strong></div><p>しっとり濃厚なチーズの味わい</p></div>
-          <div class="menu-item"><div class="menu-item-head"><span>ガトーショコラ</span><strong>600円</strong></div><p>カカオの香りを楽しめる大人のスイーツ</p></div>
-          <div class="menu-item"><div class="menu-item-head"><span>季節のフルーツタルト</span><strong>680円</strong></div><p>旬のフルーツを使った彩り豊かなタルト</p></div>
-          <div class="menu-item"><div class="menu-item-head"><span>ブルーベリーマフィン</span><strong>380円</strong></div><p>ブルーベリーと香ばしいクランブル</p></div>
-        </div></div>
-
-        <div class="menu-panel" id="set"><div class="menu-list">
-          <div class="menu-item"><div class="menu-item-head"><span>モーニングセット</span><strong>680円</strong></div><p>トースト・ゆで卵・コーヒー</p></div>
-          <div class="menu-item"><div class="menu-item-head"><span>こもれびモーニング</span><strong>880円</strong></div><p>クロワッサン・サラダ・ヨーグルト・コーヒー</p></div>
-          <div class="menu-item"><div class="menu-item-head"><span>ランチドリンクセット</span><strong>＋250円</strong></div><p>対象のお食事にドリンクを追加</p></div>
-          <div class="menu-item"><div class="menu-item-head"><span>ケーキセット</span><strong>950円</strong></div><p>対象のケーキ1品とドリンク</p></div>
-        </div></div>
+        <div class="menu-category" id="set">
+          <h3 class="menu-category-title">SET MENU</h3>
+          <div class="menu-list">
+            <div class="menu-item"><div class="menu-item-head"><span>モーニングセット</span><strong>680円</strong></div><p>トースト・ゆで卵・コーヒー</p></div>
+            <div class="menu-item"><div class="menu-item-head"><span>こもれびモーニング</span><strong>880円</strong></div><p>クロワッサン・サラダ・ヨーグルト・コーヒー</p></div>
+            <div class="menu-item"><div class="menu-item-head"><span>ランチドリンクセット</span><strong>＋250円</strong></div><p>対象のお食事にドリンクを追加</p></div>
+            <div class="menu-item"><div class="menu-item-head"><span>ケーキセット</span><strong>950円</strong></div><p>対象のケーキ1品とドリンク</p></div>
+          </div>
+        </div>
 
         <div style="margin-top:48px">
           <div class="section-title" style="margin-bottom:24px"><span>SEASONAL</span><h2 style="font-size:2rem">季節限定</h2></div>
@@ -349,7 +354,7 @@
 
     <section class="section news" id="news">
       <div class="container">
-        <div class="section-title"><span>NEWS &amp; DAYS</span><h2>お知らせ・イベント</h2></div>
+        <div class="section-title"><span>NEWS & DAYS</span><h2>お知らせ・イベント</h2></div>
         <div class="news-grid">
           <div class="news-list">
             <div class="news-row"><time>2026.12.01</time><span>冬の限定ドリンクの販売を開始しました</span></div>
@@ -390,16 +395,5 @@
       <div class="copyright">© 2026 Cafe KOMOREBI. All rights reserved.<br>本サイトの店舗・人物・住所・料金等は架空の設定です。</div>
     </div>
   </footer>
-
-  <script>
-    document.querySelectorAll('.menu-tab').forEach((tab) => {
-      tab.addEventListener('click', () => {
-        document.querySelectorAll('.menu-tab').forEach((item) => item.classList.remove('active'));
-        document.querySelectorAll('.menu-panel').forEach((panel) => panel.classList.remove('active'));
-        tab.classList.add('active');
-        document.getElementById(tab.dataset.tab).classList.add('active');
-      });
-    });
-  </script>
 </body>
 </html>
