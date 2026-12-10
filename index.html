@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cafe KOMOREBI - 木のぬくもりと香り豊かなコーヒーが楽しめる、八王子の架空カフェ。">
+  <title>Cafe KOMOREBI | 日常に、ちょっとした余白を。</title>
+  <style>
+    :root {
+      --cream: #f7f3eb;
+      --paper: #fffdf8;
+      --brown: #4b392e;
+      --brown-dark: #33261f;
+      --green: #68765a;
+      --sage: #dfe3d5;
+      --gold: #c79a58;
+      --line: #ded7c9;
+      --shadow: 0 12px 35px rgba(70, 55, 40, .10);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--brown);
+      background: var(--cream);
+      font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      line-height: 1.8;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    .container { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .section { padding: 92px 0; }
+    .section-title { text-align: center; margin-bottom: 48px; }
+    .section-title span {
+      display: block;
+      color: var(--green);
+      font-family: Georgia, serif;
+      font-size: .82rem;
+      letter-spacing: .24em;
+      margin-bottom: 8px;
+    }
+    .section-title h2 {
+      margin: 0;
+      font-family: Georgia, "Yu Mincho", serif;
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      font-weight: 500;
+      letter-spacing: .08em;
+    }
+
+    header {
+      position: absolute;
+      z-index: 20;
+      top: 0;
+      left: 0;
+      width: 100%;
+      color: white;
+      border-bottom: 1px solid rgba(255,255,255,.28);
+    }
+    .nav {
+      height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo { font-family: Georgia, serif; font-size: 1.45rem; letter-spacing: .08em; }
+    .logo small { display: block; font-size: .58rem; letter-spacing: .32em; opacity: .8; }
+    nav ul { list-style: none; display: flex; gap: 28px; margin: 0; padding: 0; }
+    nav a { font-size: .86rem; font-weight: 600; }
+    nav a:hover { opacity: .7; }
+
+    .hero {
+      min-height: 720px;
+      height: 92vh;
+      color: white;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(48,38,29,.72), rgba(48,38,29,.18), rgba(48,38,29,.45)),
+        radial-gradient(circle at 74% 31%, #d8c39d 0 2%, transparent 2.2%),
+        linear-gradient(135deg, #6d634d 0%, #9a8568 44%, #3e4b39 100%);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(82deg, transparent 0 92px, rgba(255,255,255,.025) 93px 94px),
+        linear-gradient(150deg, transparent 50%, rgba(35,48,29,.55) 50%);
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; z-index: 2; padding-top: 50px; }
+    .hero h1 {
+      margin: 12px 0 18px;
+      font-family: Georgia, "Yu Mincho", serif;
+      font-size: clamp(3.2rem, 8vw, 6.8rem);
+      line-height: 1;
+      font-weight: 400;
+      letter-spacing: .05em;
+    }
+    .hero p { margin: 0; font-size: clamp(1rem, 2vw, 1.28rem); letter-spacing: .12em; }
+    .hero-tag { display: inline-block; border: 1px solid rgba(255,255,255,.55); padding: 7px 16px; font-size: .76rem; letter-spacing: .18em; }
+
+    .intro { background: var(--paper); }
+    .intro-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 70px; }
+    .leaf-card {
+      min-height: 430px;
+      border-radius: 180px 180px 20px 20px;
+      background:
+        radial-gradient(circle at 65% 25%, rgba(255,255,255,.8) 0 4%, transparent 4.5%),
+        linear-gradient(145deg, #d8c8a6 0 40%, #70805e 41% 100%);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .leaf-card::after {
+      content: "KOMOREBI";
+      position: absolute;
+      right: -38px; bottom: 65px;
+      color: rgba(255,255,255,.62);
+      font: italic 700 4.4rem Georgia, serif;
+      transform: rotate(-90deg);
+    }
+    .intro-copy h2 { font: 500 clamp(2rem, 4vw, 3.3rem)/1.35 Georgia, "Yu Mincho", serif; margin: 0 0 26px; }
+    .intro-copy p { color: #69594d; }
+
+    .features { background: var(--sage); }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .feature-card { background: rgba(255,255,255,.72); padding: 38px 30px; border-radius: 4px; }
+    .feature-no { color: var(--gold); font: italic 1.3rem Georgia, serif; }
+    .feature-card h3 { margin: 12px 0 14px; font-family: "Yu Mincho", serif; font-size: 1.25rem; }
+    .feature-card p { margin: 0; font-size: .92rem; color: #69594d; }
+
+    .menu-section { background: var(--paper); }
+    .menu-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+    .menu-tab {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--brown);
+      border-radius: 999px;
+      padding: 9px 18px;
+      cursor: pointer;
+      font: 600 .82rem "Yu Gothic", sans-serif;
+    }
+    .menu-tab.active, .menu-tab:hover { background: var(--brown); color: white; border-color: var(--brown); }
+    .menu-panel { display: none; }
+    .menu-panel.active { display: block; }
+    .menu-list { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 60px; }
+    .menu-item { border-bottom: 1px dotted #bfb5a5; padding: 16px 0 14px; }
+    .menu-item-head { display: flex; justify-content: space-between; gap: 18px; font-family: "Yu Mincho", serif; font-weight: 600; }
+    .menu-item-head strong { white-space: nowrap; color: var(--brown-dark); }
+    .menu-item p { margin: 4px 0 0; font-size: .78rem; color: #807365; }
+
+    .season-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .season-card { background: #f5f0e5; padding: 28px 20px; text-align: center; }
+    .season-card strong { display: block; color: var(--green); letter-spacing: .18em; }
+
+    .story { background: var(--brown); color: white; }
+    .story-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 70px; align-items: center; }
+    .portrait {
+      height: 520px;
+      border: 1px solid rgba(255,255,255,.24);
+      background:
+        radial-gradient(circle at 50% 28%, #c9ad88 0 11%, transparent 11.5%),
+        radial-gradient(ellipse at 50% 68%, #7e6a52 0 24%, transparent 24.5%),
+        linear-gradient(155deg, #a99a7c, #4f5a45);
+      position: relative;
+    }
+    .portrait::after { content: "HARU"; position: absolute; left: 24px; bottom: 18px; font: italic 2.2rem Georgia, serif; opacity: .55; }
+    .story-copy h2 { font: 500 clamp(2.2rem, 5vw, 3.8rem)/1.2 Georgia, "Yu Mincho", serif; margin: 0 0 22px; }
+    .story-copy p { color: rgba(255,255,255,.78); }
+    .story-meta { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 30px; margin-top: 30px; }
+    .story-meta div { border-top: 1px solid rgba(255,255,255,.18); padding-top: 10px; font-size: .85rem; }
+
+    .news { background: var(--cream); }
+    .news-grid { display: grid; grid-template-columns: 1.4fr .6fr; gap: 24px; }
+    .news-list { background: var(--paper); padding: 10px 36px; }
+    .news-row { display: grid; grid-template-columns: 120px 1fr; gap: 20px; padding: 18px 0; border-bottom: 1px dotted var(--line); }
+    .news-row:last-child { border: none; }
+    .news-row time { color: var(--green); font: italic .9rem Georgia, serif; }
+    .mugi-card { background: #c7a76f; color: white; min-height: 310px; display: flex; flex-direction: column; justify-content: end; padding: 28px; position: relative; overflow: hidden; }
+    .mugi-card::before { content: ""; position: absolute; width: 180px; height: 180px; border-radius: 50%; background: #b58b53; top: 20px; left: 50%; transform: translateX(-50%); box-shadow: inset 0 0 0 18px rgba(255,255,255,.08); }
+    .mugi-card h3 { margin: 0; position: relative; font: 500 2rem Georgia, serif; }
+    .mugi-card p { margin: 5px 0 0; position: relative; font-size: .82rem; }
+
+    .access { background: var(--paper); }
+    .access-grid { display: grid; grid-template-columns: 1fr 1fr; box-shadow: var(--shadow); }
+    .access-map {
+      min-height: 420px;
+      background:
+        linear-gradient(35deg, transparent 48%, rgba(255,255,255,.8) 49% 51%, transparent 52%),
+        linear-gradient(120deg, transparent 44%, rgba(255,255,255,.7) 45% 47%, transparent 48%),
+        #ccd1bc;
+      position: relative;
+    }
+    .pin { position: absolute; left: 58%; top: 44%; width: 18px; height: 18px; background: var(--brown); border: 5px solid white; border-radius: 50%; box-shadow: 0 0 0 8px rgba(75,57,46,.15); }
+    .pin::after { content: "Cafe KOMOREBI"; position: absolute; white-space: nowrap; left: 24px; top: -8px; background: white; padding: 5px 9px; border-radius: 2px; font-size: .72rem; }
+    .access-info { background: var(--brown-dark); color: white; padding: 58px; }
+    .access-info h3 { margin: 0 0 28px; font: 500 2rem Georgia, serif; }
+    .info-row { display: grid; grid-template-columns: 100px 1fr; border-bottom: 1px solid rgba(255,255,255,.12); padding: 12px 0; font-size: .88rem; }
+
+    footer { background: #2b211b; color: rgba(255,255,255,.78); padding: 65px 0 24px; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 50px; }
+    .footer-logo { color: white; font: 1.7rem Georgia, serif; }
+    .footer-title { color: white; font-size: .78rem; letter-spacing: .16em; margin-bottom: 12px; }
+    .footer-links a { display: block; font-size: .82rem; margin: 5px 0; }
+    .copyright { margin-top: 45px; border-top: 1px solid rgba(255,255,255,.1); padding-top: 18px; text-align: center; font-size: .72rem; }
+
+    @media (max-width: 800px) {
+      .container { width: min(100% - 32px, 1120px); }
+      .section { padding: 68px 0; }
+      header nav { display: none; }
+      .nav { height: 72px; }
+      .hero { height: 78vh; min-height: 580px; }
+      .intro-grid, .story-grid, .access-grid, .news-grid { grid-template-columns: 1fr; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .leaf-card { min-height: 330px; }
+      .menu-list { grid-template-columns: 1fr; }
+      .season-grid { grid-template-columns: repeat(2, 1fr); }
+      .portrait { height: 400px; }
+      .access-info { padding: 38px 28px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#top">Cafe KOMOREBI<small>KOMOREBI COFFEE &amp; SWEETS</small></a>
+      <nav aria-label="メインメニュー">
+        <ul>
+          <li><a href="#about">当店について</a></li>
+          <li><a href="#menu">メニュー</a></li>
+          <li><a href="#news">お知らせ</a></li>
+          <li><a href="#access">アクセス</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-inner">
+        <div class="hero-tag">COFFEE &amp; SWEETS</div>
+        <h1>KOMOREBI</h1>
+        <p>日常に、ちょっとした余白を。</p>
+      </div>
+    </section>
+
+    <section class="section intro" id="about">
+      <div class="container intro-grid">
+        <div class="leaf-card" aria-label="木漏れ日のイメージ"></div>
+        <div class="intro-copy">
+          <h2>木のぬくもりと、<br>香り豊かなコーヒー。</h2>
+          <p>Cafe KOMOREBIは、日々の忙しさから少し離れ、自分らしい時間を過ごしていただくための小さなカフェです。</p>
+          <p>窓からやわらかな光が差し込む店内で、厳選した豆のコーヒーと手作りスイーツを。読書やおしゃべり、仕事の合間の休憩など、さまざまなひとときをお気軽にお楽しみください。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section features">
+      <div class="container">
+        <div class="section-title"><span>OUR COMFORT</span><h2>こもれびの四つのこだわり</h2></div>
+        <div class="feature-grid">
+          <article class="feature-card"><span class="feature-no">01</span><h3>香りを楽しむコーヒー</h3><p>丁寧なハンドドリップで、豆の個性と香りを引き出します。オリジナルブレンドもおすすめです。</p></article>
+          <article class="feature-card"><span class="feature-no">02</span><h3>木のぬくもりの空間</h3><p>落ち着いた照明と木目のインテリア。ゆったりした席で、心ほどける時間を。</p></article>
+          <article class="feature-card"><span class="feature-no">03</span><h3>手作りスイーツ</h3><p>チーズケーキ、ガトーショコラ、季節のタルトなど、コーヒーとよく合う一品をご用意。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section menu-section" id="menu">
+      <div class="container">
+        <div class="section-title"><span>MENU</span><h2>メニュー</h2></div>
+        <div class="menu-tabs" role="tablist">
+          <button class="menu-tab active" data-tab="coffee">COFFEE</button>
+          <button class="menu-tab" data-tab="drink">TEA &amp; DRINKS</button>
+          <button class="menu-tab" data-tab="food">FOOD</button>
+          <button class="menu-tab" data-tab="sweets">SWEETS</button>
+          <button class="menu-tab" data-tab="set">SET MENU</button>
+        </div>
+
+        <div class="menu-panel active" id="coffee"><div class="menu-list">
+          <div class="menu-item"><div class="menu-item-head"><span>こもれびブレンド</span><strong>480円</strong></div><p>オリジナルブレンド</p></div>
+          <div class="menu-item"><div class="menu-item-head"><span>アイスコーヒー</span><strong>500円</strong></div><p>豆の香りとコクを楽しめる一杯</p></div>
+          <div class="menu-item"><div class="menu-item-head"><span>カフェラテ</span><strong>580円</strong></div><p>エスプレッソとミルクのやさしい味わい</p></div>
+          <div class="menu-item"><div class="menu-item-head"><span>キャラメルラテ</span><strong>650円</strong></div><p>香ばしいキャラメルの甘い香り</p></div>
+          <div class="menu-item"><div class="menu-item-head"><span>エスプレッソ</span><strong>420円</strong></div><p>コーヒーの旨みを凝縮</p></div>
+          <div class="menu-item"><div class="menu-item-head"><span>本日のシングルオリジン</span><strong>650円</strong></div><p>産地ごとの個性を楽しめる日替わりコーヒー</p></div>
+        </div></div>
+
+        <div class="menu-panel" id="drink"><div class="menu-list">
+          <div class="menu-item"><div class="menu-item-head"><span>ダージリンティー</span><strong>500円</strong></div><p>華やかな香りとすっきりした後味</p></div>
+          <div class="menu-item"><div class="menu-item-head"><span>ロイヤルミルクティー</span><strong>600円</strong></div><p>紅茶とミルクの濃厚な味わい</p></div>
+          <div class="menu-item"><div class="menu-item-head"><span>抹茶ラテ</span><strong>650円</strong></div><p>ほろ苦さとミルクのやさしい甘さ</p></div>
+          <div class="menu-item"><div class="menu-item-head"><span>自家製レモネード</span><strong>580円</strong></div><p>レモンの爽やかな酸味</p></div>
+        </div></div>
+
+        <div class="menu-panel" id="food"><div class="menu-list">
+          <div class="menu-item"><div class="menu-item-head"><span>クロワッサンサンド</span><strong>780円</strong></div><p>ハムと野菜をサンド</p></div>
+          <div class="menu-item"><div class="menu-item-head"><span>BLTサンドイッチ</span><strong>850円</strong></div><p>ベーコン・レタス・トマト</p></div>
+          <div class="menu-item"><div class="menu-item-head"><span>こもれび特製ナポリタン</span><strong>980円</strong></div><p>昔ながらの喫茶店風</p></div>
+          <div class="menu-item"><div class="menu-item-head"><span>季節の野菜カレー</span><strong>1,150円</strong></div><p>旬の野菜を使ったオリジナルカレー</p></div>
+        </div></div>
+
+        <div class="menu-panel" id="sweets"><div class="menu-list">
+          <div class="menu-item"><div class="menu-item-head"><span>ベイクドチーズケーキ</span><strong>580円</strong></div><p>しっとり濃厚なチーズの味わい</p></div>
+          <div class="menu-item"><div class="menu-item-head"><span>ガトーショコラ</span><strong>600円</strong></div><p>カカオの香りを楽しめる大人のスイーツ</p></div>
+          <div class="menu-item"><div class="menu-item-head"><span>季節のフルーツタルト</span><strong>680円</strong></div><p>旬のフルーツを使った彩り豊かなタルト</p></div>
+          <div class="menu-item"><div class="menu-item-head"><span>ブルーベリーマフィン</span><strong>380円</strong></div><p>ブルーベリーと香ばしいクランブル</p></div>
+        </div></div>
+
+        <div class="menu-panel" id="set"><div class="menu-list">
+          <div class="menu-item"><div class="menu-item-head"><span>モーニングセット</span><strong>680円</strong></div><p>トースト・ゆで卵・コーヒー</p></div>
+          <div class="menu-item"><div class="menu-item-head"><span>こもれびモーニング</span><strong>880円</strong></div><p>クロワッサン・サラダ・ヨーグルト・コーヒー</p></div>
+          <div class="menu-item"><div class="menu-item-head"><span>ランチドリンクセット</span><strong>＋250円</strong></div><p>対象のお食事にドリンクを追加</p></div>
+          <div class="menu-item"><div class="menu-item-head"><span>ケーキセット</span><strong>950円</strong></div><p>対象のケーキ1品とドリンク</p></div>
+        </div></div>
+
+        <div style="margin-top:48px">
+          <div class="section-title" style="margin-bottom:24px"><span>SEASONAL</span><h2 style="font-size:2rem">季節限定</h2></div>
+          <div class="season-grid">
+            <div class="season-card"><strong>SPRING</strong><span>さくらラテ / 680円</span></div>
+            <div class="season-card"><strong>SUMMER</strong><span>瀬戸内レモンスカッシュ / 650円</span></div>
+            <div class="season-card"><strong>AUTUMN</strong><span>マロンラテ / 680円</span></div>
+            <div class="season-card"><strong>WINTER</strong><span>ジンジャーハニーラテ / 680円</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section story">
+      <div class="container story-grid">
+        <div class="portrait" aria-label="店主のイメージ"></div>
+        <div class="story-copy">
+          <span style="color:#c79a58;letter-spacing:.18em;font-size:.8rem">OWNER</span>
+          <h2>急がず、焦らず、丁寧に。</h2>
+          <p>店主：森川 悠（もりかわ はる）<br>コーヒーを飲む時間が、ほんの少しでも皆様の毎日を豊かにしてくれたら。そんな思いでCafe KOMOREBIをオープンしました。</p>
+          <div class="story-meta">
+            <div>好きなコーヒー<br>エチオピア産 浅煎り</div>
+            <div>好きな音楽<br>ジャズ・ボサノヴァ</div>
+            <div>好きな食べ物<br>固めのカスタードプリン</div>
+            <div>趣味<br>写真・読書・登山</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section news" id="news">
+      <div class="container">
+        <div class="section-title"><span>NEWS &amp; DAYS</span><h2>お知らせ・イベント</h2></div>
+        <div class="news-grid">
+          <div class="news-list">
+            <div class="news-row"><time>2026.12.01</time><span>冬の限定ドリンクの販売を開始しました</span></div>
+            <div class="news-row"><time>2026.11.20</time><span>年末年始の営業について：12月30日〜1月3日は休業します</span></div>
+            <div class="news-row"><time>2026.11.01</time><span>コーヒーチケットの販売を開始しました</span></div>
+            <div class="news-row"><time>2026.10.15</time><span>店内の無料Wi-Fi環境をリニューアルしました</span></div>
+          </div>
+          <aside class="mugi-card">
+            <h3>むぎ</h3>
+            <p>名誉店長 / 茶トラ猫<br>勤務時間：気分次第</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="access" id="access">
+      <div class="container access-grid">
+        <div class="access-map" aria-label="架空の地図"><div class="pin"></div></div>
+        <div class="access-info">
+          <h3>店舗情報</h3>
+          <div class="info-row"><span>所在地</span><span>東京都八王子市こもれび町2-8-10</span></div>
+          <div class="info-row"><span>アクセス</span><span>JR八王子駅北口より徒歩7分</span></div>
+          <div class="info-row"><span>営業時間</span><span>9:00〜19:00（LO 18:30）</span></div>
+          <div class="info-row"><span>定休日</span><span>毎週水曜日</span></div>
+          <div class="info-row"><span>座席</span><span>28席 / 全席禁煙 / Wi-Fi</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div><div class="footer-logo">Cafe KOMOREBI</div><p style="font-size:.8rem">木のぬくもりと香り豊かなコーモレビ。<br>あなたの毎日に、心ほどけるひとときを。</p></div>
+        <div><div class="footer-title">FOLLOW US</div><div class="footer-links"><a href="#">Instagram</a><a href="#">X（旧Twitter）</a><a href="#">LINE公式アカウント</a></div></div>
+        <div><div class="footer-title">CONTACT</div><div class="footer-links"><a href="#">お問い合わせ</a><a href="#">オンラインショップ</a></div></div>
+      </div>
+      <div class="copyright">© 2026 Cafe KOMOREBI. All rights reserved.<br>本サイトの店舗・人物・住所・料金等は架空の設定です。</div>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.menu-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.menu-tab').forEach((item) => item.classList.remove('active'));
+        document.querySelectorAll('.menu-panel').forEach((panel) => panel.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.tab).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
